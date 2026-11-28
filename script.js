@@ -32,8 +32,13 @@ function accentColor() {
 
 function forceHideLoader() {
     var loader = document.getElementById('loading-screen');
-    if (loader) { loader.style.opacity = '0'; setTimeout(() => loader.style.display = 'none', 500); }
+    if (loader && loader.style.display !== 'none' && !loader.classList.contains('ld-hide')) {
+        loader.classList.add('ld-hide'); // لۆدینگەکە وەک پەردە بەرەو سەرەوە دەچێت
+        loader.style.opacity = '0'; setTimeout(() => loader.style.display = 'none', 700);
+    }
 }
+// لۆدینگەکە چاوەڕێی هەموو وێنە و فۆنتەکان ناکات؛ دوای ١.٥ چرکە دادەخرێت
+document.addEventListener('DOMContentLoaded', function () { setTimeout(forceHideLoader, 1500); });
 
 const TELEGRAM_USERNAME = "sherwan25";
 let currentSem = 1;
@@ -174,7 +179,7 @@ function openSemTable(tableId) {
 }
 
 const THEMES = ['classic','dark'];
-const themeHeaderColors = { 'classic': '#1e3a8a', 'dark': '#0b0f1e' };
+const themeHeaderColors = { 'classic': '#0b2545', 'dark': '#07101e' };
 
 function applyTheme(name, isLoad = false) {
     if(!isLoad) triggerHaptic();
