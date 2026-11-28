@@ -110,7 +110,7 @@ function applyScheduleView() {
 function selectPdfShift(shift) {
     triggerHaptic();
     selectedPdfShift = shift;
-    
+
     // چالاککردنی ڕەنگی بەتنەکان
     document.getElementById('pdf-shift-morning').classList.toggle('active', shift === 'morning');
     document.getElementById('pdf-shift-evening').classList.toggle('active', shift === 'evening');
@@ -129,7 +129,7 @@ function openPdfSchedule() {
     if (!selectedPdfShift) return;
     triggerHaptic();
     const link = pdfScheduleLinks[selectedPdfShift];
-    
+
     // پشکنین کە ئایا لینکەکە دانراوە یان نا
     if (link && link.startsWith("http")) {
         window.open(link, '_blank');
@@ -253,7 +253,7 @@ async function fetchSchedule() {
             if (!data[shift][sem][group][day]) data[shift][sem][group][day] = [];
             data[shift][sem][group][day].push([no, subject, time, teacher]);
         });
-        scheduleData = data; scheduleClassAlerts(); 
+        scheduleData = data; scheduleClassAlerts();
     } catch (e) { console.error("Error fetching schedule:", e); showToast("نەتوانرا خشتەی وانەکان بار بکرێت، ئینتەرنێتەکەت بپشکنە", "⚠️"); }
 }
 
@@ -392,7 +392,7 @@ function scheduleClassAlerts() {
     classAlertTimeouts.forEach(clearTimeout); classAlertTimeouts = [];
     const p = getProfile();
     if (!p || Object.keys(scheduleData).length === 0) return;
-    const dayIdx = getTodayDayIndex(); if (dayIdx === null) return; 
+    const dayIdx = getTodayDayIndex(); if (dayIdx === null) return;
     const lessons = scheduleData[p.shift]?.[parseInt(p.sem)]?.[p.group]?.[dayIdx];
     if (!lessons || lessons.length === 0) return;
 
@@ -450,7 +450,7 @@ function selectTodayStage(st) {
     const semContainer = document.getElementById('today-sem-container');
     const semSelect = document.getElementById('today-sem');
     semContainer.style.display = 'block';
-    if(st == 1) { semSelect.innerHTML = '<option value="1">سمستەری ١</option><option value="2">سمستەری ٢</option>'; } 
+    if(st == 1) { semSelect.innerHTML = '<option value="1">سمستەری ١</option><option value="2">سمستەری ٢</option>'; }
     else { semSelect.innerHTML = '<option value="3">سمستەری ٣</option><option value="4">سمستەری ٤</option>'; }
 }
 function selectTodayGroup(g) {
@@ -478,13 +478,13 @@ function saveTodayProfile() {
     if(!todayStage)    { showToast('تکایە قۆناغ دیاری بکە', '⚠️'); return; }
     if(!todayGroup)    { showToast('تکایە گرووپت هەڵبژێرە', '⚠️'); return; }
     if(!todayShiftSel) { showToast('تکایە دەوامت هەڵبژێرە', '⚠️'); return; }
-    
+
     const profile = { name, gender: todayGender, stage: todayStage, sem, group: todayGroup, shift: todayShiftSel };
     localStorage.setItem('today_profile', JSON.stringify(profile));
     showToast('زانیارییەکانت پاشەکەوت کرا', '✅');
-    
+
     setTimeout(() => {
-        if (document.getElementById('schedule-tab').style.display === 'block') { initScheduleTab(); } 
+        if (document.getElementById('schedule-tab').style.display === 'block') { initScheduleTab(); }
         else { renderTodayMain(); }
         scheduleClassAlerts();
     }, 600);
@@ -494,7 +494,7 @@ function resetTodayProfile() {
     triggerHaptic();
     localStorage.removeItem('today_profile');
     classAlertTimeouts.forEach(clearTimeout); classAlertTimeouts = [];
-    
+
     todayGender = null; todayGroup = null; todayShiftSel = null; todayStage = null;
     ['male','female'].forEach(x => { const b = document.getElementById('gbtn-'+x); if(b) { b.style.background='rgba(255,255,255,0.1)'; b.style.border='2px solid rgba(255,255,255,0.3)'; } });
     ['1','2'].forEach(x => { const b = document.getElementById('tstagebtn-'+x); if(b) { b.style.background='rgba(255,255,255,0.1)'; b.style.border='2px solid rgba(255,255,255,0.3)'; } });
@@ -502,7 +502,7 @@ function resetTodayProfile() {
     ['morning','evening'].forEach(x => { const b = document.getElementById('tsbtn-'+x); if(b) { b.style.background='rgba(255,255,255,0.1)'; b.style.border='2px solid rgba(255,255,255,0.3)'; } });
     document.getElementById('today-sem-container').style.display = 'none';
 
-    if (document.getElementById('schedule-tab').style.display === 'block') { initScheduleTab(); } 
+    if (document.getElementById('schedule-tab').style.display === 'block') { initScheduleTab(); }
     else { document.getElementById('today-setup').style.display = 'block'; document.getElementById('today-main').style.display  = 'none'; }
 }
 
@@ -618,10 +618,10 @@ function updateGPASemesters() {
     const stage = document.getElementById('gpa-stage-select').value;
     const semSelect = document.getElementById('gpa-sem-select');
     semSelect.innerHTML = '<option value="" disabled selected>سمستەر هەڵبژێرە...</option>';
-    if(stage == "1") { semSelect.innerHTML += '<option value="1">سمستەری ١</option><option value="2">سمستەری ٢</option>'; } 
+    if(stage == "1") { semSelect.innerHTML += '<option value="1">سمستەری ١</option><option value="2">سمستەری ٢</option>'; }
     else if(stage == "2") { semSelect.innerHTML += '<option value="3">سمستەری ٣</option><option value="4">سمستەری ٤</option>'; }
     semSelect.disabled = false;
-    document.getElementById('grading-container').innerHTML = ''; 
+    document.getElementById('grading-container').innerHTML = '';
     document.getElementById('clear-sem-btn').style.display = 'none';
 }
 
@@ -849,11 +849,11 @@ function updateClock() {
 }
 
 window.addEventListener('load', function () {
-    setTimeout(forceHideLoader, 1000); 
-    
+    setTimeout(forceHideLoader, 1000);
+
     // ١. کارپێکردنی ڕووکار و دیزاین بەبێ چاوەڕێکردن (کردنەوەی دەستبەجێ)
     try {
-        const savedTheme = localStorage.getItem('it_theme') || 'classic'; 
+        const savedTheme = localStorage.getItem('it_theme') || 'classic';
         applyTheme(savedTheme, true);
     } catch(e){}
     try {
@@ -864,14 +864,25 @@ window.addEventListener('load', function () {
 
     // ٢. هێنانەوەی زانیارییەکان لە پاشبنەما (بەبێ وەستاندنی ماڵپەڕەکە)
     try { fetchNews(); } catch(e){}
-    try { 
+    try {
         fetchSchedule().then(() => {
             // نوێکردنەوەی خشتەی ئەمڕۆ کاتێک زانیارییەکان گەیشتن
-            const todayMain = document.getElementById('today-main'); 
+            const todayMain = document.getElementById('today-main');
             if (todayMain && todayMain.style.display === 'block') renderTodayMain();
-        }); 
+        });
     } catch(e){}
     try { initVisitorCounter(); } catch(e){}
     try { checkUpdate(); } catch(e){}
     try { checkExams(); } catch(e){}
 });
+
+// ===== نوێ: دوگمەی هاوبەشکردنی ماڵپەڕ =====
+function shareSite() {
+    triggerHaptic();
+    const data = { title: 'بەشی IT – پەیمانگای تەکنیکی چەمچەماڵ', url: 'https://itchamchamal.site/' };
+    if (navigator.share) {
+        navigator.share(data).catch(() => {});
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(data.url).then(() => showToast('لینکەکە کۆپی کرا')).catch(() => {});
+    }
+}
