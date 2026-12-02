@@ -891,3 +891,8 @@ function shareSite() {
         navigator.clipboard.writeText(data.url).then(() => showToast('لینکەکە کۆپی کرا')).catch(() => {});
     }
 }
+
+// ===== تۆمارکردنی Service Worker (بۆ کارکردنی بێ ئینتەرنێت و ئاگادارییەکان) =====
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}

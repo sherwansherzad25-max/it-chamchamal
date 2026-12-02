@@ -1,4 +1,4 @@
-const CACHE_NAME = 'it-chamchamal-v3.3';
+const CACHE_NAME = 'it-chamchamal-v3.4';
 const assets = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const assets = [
   './script.js',
   './it-icon-final-192.png',
   './it-icon-final-512.png',
+  './it-icon-maskable-512.png',
   './manifest.json'
 ];
 
